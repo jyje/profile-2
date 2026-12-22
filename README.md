@@ -84,3 +84,23 @@ on a trusted network. Labs needs its separately running remote app.
 - [Site operations](docs/maintenance/site-operations.md): edit content, develop, verify, and publish.
 - [Docusaurus compatibility and upgrades](docs/maintenance/docusaurus-compatibility.md): integration boundaries, dependency policy, upgrade gates, and rollback.
 - [Vue Labs integration](src/components/FederatedLabs/INTEGRATION.md): run and configure the independent remote.
+
+## Optimization
+
+GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages when a GitHub Release tag is published. Each release archives immutable SVG gauges on `lighthouse-results` and updates both the Release page and the tables below with revision-pinned image links. Full reports are available in the [Lighthouse workflow artifacts](https://github.com/jyje/profile-2/actions/workflows/lighthouse.yaml).
+
+### English
+
+<!-- lighthouse:en -->
+
+_Pending the first published release Lighthouse Audit._
+
+<!-- /lighthouse:en -->
+
+### Korean
+
+<!-- lighthouse:ko -->
+
+_Pending the first published release Lighthouse Audit._
+
+<!-- /lighthouse:ko -->
