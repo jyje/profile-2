@@ -97,6 +97,9 @@ The historical 360-case completion record below predates the expanded matrix.
 
 Each case saves a PNG plus SHA-256, coordinates and failures in
 `.playwright-mcp/ux-lint/after/report.json`. `index.html` is a capture contact sheet.
+The capture harness initializes each page with Docusaurus's `docusaurus-theme`
+query parameter. It checks that the hydrated color-mode button and document
+agree and that a loaded navbar logo is visible before taking the screenshot.
 Captured Home pixels are compared with wiki at the same viewport/theme/locale.
 This detects an invisible icon that retains its box; independent fixed geometry
 detects drift of the reference itself. Deliberate vertical, horizontal and hidden
