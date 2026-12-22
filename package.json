@@ -58,6 +58,7 @@
     "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@fontsource-variable/pretendard": "^5.2.2",
     "@fontsource/noto-sans-kr": "^5.3.1",
     "@mdx-js/react": "^3.0.0",
     "@module-federation/enhanced": "2.9.2",
