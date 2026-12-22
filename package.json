@@ -106,7 +106,7 @@
     "@docusaurus/core": {
       "tinypool": "2.1.2"
     },
-    "postcss-selector-parser": "7.1.6",
+    "postcss-selector-parser": "7.1.8",
     "@module-federation/dts-plugin": {
       "adm-zip": "0.6.1",
       "undici": "7.30.1"
