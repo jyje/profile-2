@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 const origin = process.env.CONTAINER_ORIGIN ?? 'http://127.0.0.1:3038';
 const mode = process.env.SITE_CONTENT_MODE ?? 'development';
 assert.ok(['development', 'public'].includes(mode));
+const developmentNoindex = /<meta\b(?=[^>]*\sname=(?:"robots"|'robots'|robots)(?=[\s/>]))(?=[^>]*\scontent=(?:"noindex, nofollow"|'noindex, nofollow'))[^>]*>/i;
 let count = 0;
 for (const prefix of ['/', '/en/']) {
   for (const route of ['', 'blog/', 'wiki/', 'wiki/d/raspberry-pi/', 'about/', 'about/portfolio/', 'about/resume/', 'tags/kubernetes/', 'search/?q=kubernetes', 'labs/']) {
@@ -9,7 +10,9 @@ for (const prefix of ['/', '/en/']) {
     assert.equal(response.status, 200, `Expected document response: ${prefix}${route}`);
     assert.match(response.headers.get('content-type'), /text\/html/);
     assert.equal(response.headers.get('cache-control'), 'no-store');
-    await response.arrayBuffer(); count++;
+    const html = await response.text();
+    assert.equal(developmentNoindex.test(html), mode === 'development', `Development robots policy: ${prefix}${route}`);
+    count++;
   }
   const guide = await fetch(origin + prefix + 'wiki/guide/wiki-reference-template/');
   assert.equal(guide.status, mode === 'development' ? 200 : 404);
