@@ -17,6 +17,9 @@ const config: Config = {
   title: 'jyje.online',
   tagline: 'AI Platform Engineer',
   favicon: 'img/favicon-32.png',
+  headTags: process.env.SITE_CONTENT_MODE === 'development'
+    ? [{tagName: 'meta', attributes: {name: 'robots', content: 'noindex, nofollow'}}]
+    : [],
 
   future: {
     v4: true,
