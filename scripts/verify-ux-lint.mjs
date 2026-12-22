@@ -28,6 +28,33 @@ const entries = [];
 const canaries = [];
 let fatal;
 
+async function openCapturePage(page, destination, theme) {
+  const url = new URL(destination);
+  // Initialize the Docusaurus provider and its themed assets together.
+  url.searchParams.set('docusaurus-theme', theme);
+  const response = await page.goto(url.href);
+  assert.equal(response.status(), 200, 'HTTP status');
+
+  const modeLabels = {light: ['light mode', '밝은 모드'], dark: ['dark mode', '어두운 모드']};
+  const mode = await page.waitForFunction(({theme, labels}) => {
+    const root = document.documentElement;
+    const toggle = [...document.querySelectorAll('.navbar__inner button[aria-label][title]')]
+      .find(button => /Switch between dark and light mode|어두운 모드와 밝은 모드 전환하기/.test(button.getAttribute('aria-label')));
+    const logo = [...document.querySelectorAll('.navbar__inner .navbar__logo img')]
+      .find(image => image.getBoundingClientRect().width > 0 && image.naturalWidth > 0 && getComputedStyle(image).visibility === 'visible');
+    if (root.dataset.theme !== theme || root.dataset.themeChoice !== theme || !toggle || toggle.disabled || !labels.includes(toggle.title) || !logo) return false;
+    return {theme, providerLabel: toggle.title, logoLoaded: true};
+  }, {theme, labels: modeLabels[theme]}, {timeout: 5000});
+  const evidence = await mode.jsonValue();
+  await mode.dispose();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo(0, 0);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  return evidence;
+}
+
 async function geometry(page) {
   return page.evaluate(() => {
     const all = [...document.querySelectorAll('.site-breadcrumbs,.theme-doc-breadcrumbs')];
@@ -95,15 +122,8 @@ try {
           const entry = {locale, width, theme, route, capture: filename, errors: []};
           entries.push(entry);
           try {
-            const response = await page.goto(root + route);
-            assert.equal(response.status(), 200, 'HTTP status');
+            entry.colorMode = await openCapturePage(page, root + route, theme);
             await page.locator('.site-breadcrumbs,.theme-doc-breadcrumbs').first().waitFor();
-            await page.evaluate(async theme => {
-              await document.fonts.ready;
-              document.documentElement.dataset.theme = theme;
-              window.scrollTo(0, 0);
-              await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-            }, theme);
             const g = await geometry(page);
             entry.geometry = g;
             entry.errors.push(...breadcrumbViolations(g));
@@ -170,8 +190,7 @@ try {
         const homeEntry = {locale, width, theme, route:'', capture:`${locale}-${width}-${theme}-home.png`, errors:[], kind:'home-exception'};
         entries.push(homeEntry);
         try {
-          assert.equal((await page.goto(root)).status(),200);
-          await page.evaluate(async theme => {await document.fonts.ready;document.documentElement.dataset.theme=theme;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},theme);
+          homeEntry.colorMode = await openCapturePage(page, root, theme);
           assert.equal(await page.locator('.site-breadcrumbs,.theme-doc-breadcrumbs').count(),0,'Home omits its self breadcrumb');
           assert.equal(await page.locator('main h1').count(),1,'Home has one primary heading');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home fits viewport');
