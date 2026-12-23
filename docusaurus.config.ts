@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import * as yaml from 'js-yaml';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
@@ -9,6 +10,7 @@ import {assertPreparedContent} from './plugins/content-visibility.cjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 assertPreparedContent();
+const require = createRequire(import.meta.url);
 
 // Old tag slugs that must keep working, declared per tag as `aliases` in data/tags.yml.
 const tagRegistry = (yaml.load(fs.readFileSync('data/tags.yml', 'utf8')) as {tags?: Record<string, {aliases?: string[]}>})?.tags ?? {};
@@ -101,7 +103,11 @@ const config: Config = {
           beforeDefaultRemarkPlugins: [contentTemplateBlocks],
         },
         theme: {
-          customCss: ['./src/css/custom.css', './src/css/shadcn.css'],
+          customCss: [
+            require.resolve('@fontsource-variable/pretendard/dynamic-subset.css'),
+            './src/css/custom.css',
+            './src/css/shadcn.css',
+          ],
         },
       } satisfies Preset.Options,
     ],

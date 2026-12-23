@@ -1,0 +1,160 @@
+name: Lighthouse Audit
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing published release tag to audit and update (defaults to latest release)"
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: "lighthouse-audit"
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Measure released site
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Resolve release tag
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          tag="${EVENT_TAG:-$INPUT_TAG}"
+          if [[ -z "$tag" ]]; then
+            tag=$(gh release view --json tagName --jq .tagName)
+          fi
+          if [[ ! "$tag" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "$tag" == "." ]] || [[ "$tag" == ".." ]]; then
+            echo "::error::Invalid or missing release tag: '$tag'"
+            exit 1
+          fi
+          gh release view "$tag" --json tagName > /dev/null
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'asset_prefix=releases/%s\n' "$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Restore Playwright browser cache
+        id: playwright-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium for Lighthouse
+        run: |
+          if [[ '${{ steps.playwright-cache.outputs.cache-hit }}' == 'true' ]]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install chromium --with-deps
+          fi
+          chrome_path=$(node -e 'import("playwright").then(({chromium}) => console.log(chromium.executablePath()))')
+          test -x "$chrome_path"
+          printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
+
+      - name: Save Playwright browser cache
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
+
+      - name: Run Lighthouse audit
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          AUDIT_LABEL: ${{ steps.release.outputs.tag }}
+          LIGHTHOUSE_OUTPUT: ${{ runner.temp }}/lighthouse
+        run: |
+          node scripts/audit-lighthouse.mjs
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report-${{ steps.release.outputs.tag }}
+          path: ${{ runner.temp }}/lighthouse
+          retention-days: 7
+
+      - name: Publish immutable SVG gauges and update README and Release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          ASSET_PREFIX: ${{ steps.release.outputs.asset_prefix }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/lighthouse-scripts"
+          cp scripts/lighthouse-markdown.mjs scripts/update-lighthouse-readme.mjs scripts/update-lighthouse-release.mjs "$RUNNER_TEMP/lighthouse-scripts/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          if git ls-remote --exit-code origin refs/heads/lighthouse-results; then
+            git fetch origin refs/heads/lighthouse-results
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            [[ "$status" == 2 ]] || exit "$status"
+            git switch --orphan lighthouse-results
+            git rm -rf . || true
+          fi
+
+          mkdir -p "$ASSET_PREFIX"
+          cp "$RUNNER_TEMP"/lighthouse/lighthouse-*.svg "$ASSET_PREFIX/"
+          git add -- "$ASSET_PREFIX"/lighthouse-*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "🤖 ci(seo): archive Lighthouse SVG gauges for ${RELEASE_TAG}"
+          fi
+          image_revision=$(git rev-parse HEAD)
+          git push origin "$image_revision:refs/heads/lighthouse-results"
+
+          gh release view "$RELEASE_TAG" --json body --jq .body > "$RUNNER_TEMP/release-body.md"
+          node "$RUNNER_TEMP/lighthouse-scripts/update-lighthouse-release.mjs" \
+            "$RUNNER_TEMP/lighthouse" "$image_revision" "$RELEASE_TAG" \
+            "$RUNNER_TEMP/release-body.md" "$RUNNER_TEMP/release-body-updated.md" "$ASSET_PREFIX"
+          gh release edit "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-body-updated.md"
+
+          git fetch origin refs/heads/main
+          pr_branch="docs/lighthouse-${RELEASE_TAG}"
+          git switch -C "$pr_branch" FETCH_HEAD
+          node "$RUNNER_TEMP/lighthouse-scripts/update-lighthouse-readme.mjs" \
+            "$RUNNER_TEMP/lighthouse" "$image_revision" README.md "$ASSET_PREFIX" "$RELEASE_TAG"
+          git add -- README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "📄 docs(seo): update Lighthouse audit table for ${RELEASE_TAG}"
+            git push --force-with-lease origin "HEAD:refs/heads/$pr_branch"
+            pr_title="📄 docs(seo): update Lighthouse audit table for ${RELEASE_TAG}"
+            pr_body="Update README.md with revision-pinned Lighthouse SVG gauges and summary metrics from release \`${RELEASE_TAG}\` (image revision \`${image_revision}\`)."
+            existing_pr=$(gh pr list --head "$pr_branch" --base main --state open --json number --jq '.[0].number // ""')
+            if [[ -n "$existing_pr" ]]; then
+              gh pr edit "$existing_pr" --title "$pr_title" --body "$pr_body"
+            else
+              gh pr create --base main --head "$pr_branch" --title "$pr_title" --body "$pr_body"
+            fi
+          fi
