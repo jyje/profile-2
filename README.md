@@ -93,7 +93,19 @@ GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages
 
 <!-- lighthouse:en -->
 
-_Pending the first published release Lighthouse Audit._
+Release [`v0.1.0-alpha.1`](https://github.com/jyje/profile-2/releases/tag/v0.1.0-alpha.1)
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 98 | 100 | 100 | 100 | 1.35 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.28 s |
 
 <!-- /lighthouse:en -->
 
@@ -101,6 +113,18 @@ _Pending the first published release Lighthouse Audit._
 
 <!-- lighthouse:ko -->
 
-_Pending the first published release Lighthouse Audit._
+Release [`v0.1.0-alpha.1`](https://github.com/jyje/profile-2/releases/tag/v0.1.0-alpha.1)
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 100 | 100 | 100 | 100 | 1.35 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.29 s |
 
 <!-- /lighthouse:ko -->
