@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
 const levels = new Set(['info', 'low', 'moderate', 'high', 'critical']);
-const issues = {undici: 66, joi: 68, minimatch: 69, deepmerge: 70, 'body-parser': 71, qs: 72, 'serialize-javascript': 73, braces: 65};
+const issues = {undici: 66, joi: 68, minimatch: 69, deepmerge: 70, 'body-parser': 71, qs: 72, 'serialize-javascript': 73, braces: 65, domutils: 114};
 const namePattern = /^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+$/;
 const versionPattern = /^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/;
 const advisoryPattern = /^https:\/\/github\.com\/advisories\/(GHSA-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4})$/;

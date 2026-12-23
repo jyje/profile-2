@@ -194,7 +194,7 @@ test('install, build, development and CI cannot silently omit the mitigation', (
 });
 
 test('every locked worker pool and selector parser has the security pin', () => {
-  for (const [name, version] of [['tinypool', '2.1.2'], ['postcss-selector-parser', '7.1.6']]) {
+  for (const [name, version] of [['tinypool', '2.1.2'], ['postcss-selector-parser', '7.1.8']]) {
     const entries = Object.entries(lock.packages).filter(([key]) => key.endsWith(`/node_modules/${name}`) || key === `node_modules/${name}`);
     assert.ok(entries.length, `${name} must be present`);
     for (const [, item] of entries) assert.equal(item.version, version);

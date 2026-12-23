@@ -7,7 +7,8 @@ maintenance obligations, not a guarantee of compatibility with future releases.
 ## Baseline and sources of truth
 
 At this policy's introduction, the host targets Docusaurus 3.10.2, React 19,
-and Node 26. `.nvmrc` selects 26.10.0 while CI/Pages select major 26. Consult
+and Node 26. `.nvmrc` selects the Docker build stage's Node release, while
+CI/Pages select major 26. Consult
 [package.json](../../package.json), [package-lock.json](../../package-lock.json),
 [.nvmrc](../../.nvmrc), and the workflow files for the actual current versions.
 
@@ -120,7 +121,7 @@ version policies. Keep this inventory synchronized whenever an override changes.
 | Override | Current reason and removal gate |
 | --- | --- |
 | `@docusaurus/core` -> `tinypool` 2.1.2 | Fix GHSA-5gmw-xhrv-c9v3 and GHSA-85c8-ppgw-ccpr. This crosses core's declared 1.x range, so the worker contract test and a real two-worker bilingual SSG build are required. Remove when aligned official Docusaurus packages resolve a patched worker pool without this override. |
-| `postcss-selector-parser` -> 7.1.6 | Fix GHSA-rj75-hqrm-r3gf, including cssnano's remaining 6.x paths. Verify CSS modules, minification and static output. Remove when all upstream paths resolve patched versions. |
+| `postcss-selector-parser` -> 7.1.8 | Fix GHSA-rj75-hqrm-r3gf and GHSA-67xj-gfww-g738, including cssnano's remaining 6.x paths. Verify CSS modules, minification and static output. Remove when all upstream paths resolve patched versions. |
 | `@module-federation/dts-plugin` -> `adm-zip` 0.6.1 | Existing advisory mitigation described in the Labs integration guide. Remove only when the parent resolves a patched version without the override and federation tests/builds pass. |
 | `@module-federation/dts-plugin` -> `undici` 7.30.1 | Fix the 7.29.1 advisory set tracked in #66 without downgrading federation. Same-major patch, Node 26 compatible. Remove when the parent pins a patched release and clean install, federation and bilingual build checks pass without the override. |
 | `copy-webpack-plugin` and `css-minimizer-webpack-plugin` -> `serialize-javascript` 7.1.3 | Fix GHSA-m5mm-p8h7-m29v. Crosses both callers' declared 6.x ranges; retain CJS/callable-function and escaping tests plus real CSS/minification and bilingual build checks. Remove when both parents resolve patched supported versions without the overrides. |
@@ -130,15 +131,20 @@ version policies. Keep this inventory synchronized whenever an override changes.
 | `css-what` 8.1.0 and `parse5` 8.1.1 | Security updates across declared ranges in selector consumers, SVG processing, local search indexing and HTML processing. Verify both locales, content transforms, SVGs, search results and browser captures on Node 26. Remove when the parent packages resolve fixed versions. |
 | `websocket-driver` 0.8.3 | Security update across SockJS's declared 0.7 range. Verify the development WebSocket transport and HMR. Remove when the parents resolve a fixed version. |
 
+Build-time `domutils` advisories (tracked in #114) remain un-overridden because no
+patched `2.x`/`3.x` release exists and `domutils@4.1.2` removes `isTag` from the
+module namespace, breaking `cheerio-select@2.1.0` and `css-select@5.2.2`. Revisit
+when upstream consumers adopt `domutils >= 4.1.0` or publish backported fixes.
+
 For an override addition or revision, record the advisory URL/ID, affected dependency
 path, runtime/build-only exposure, compatibility evidence, and removal condition
 in the upgrade PR. The legacy pins above do not substitute for a fresh advisory
 review and are not proof that the complete dependency tree is vulnerability-free.
 
-### Temporary braces depth mitigation
+### Local dependency hardening
 
 The legacy serve-handler dependency still pins minimatch 3.1.5. Its local
-GHSA-g3hv-75wg-m249 mitigation verifies the original source hash, retains the 3.x
+resource guard verifies the original source hash, retains the 3.x
 API and caps patterns at 8192 characters, 128 path components and 16 globstars.
 Patterns may contain at most 32 opening braces. Brace expansion requests one
 result beyond the 256-result budget so overflow is rejected rather than silently
@@ -148,22 +154,21 @@ globparts are checked before allocation against an 8192
 part budget. Oversized configuration patterns throw a controlled error; ordinary
 shallow serving patterns keep upstream behavior. These intentionally narrower
 development/preview limits are not a proof that arbitrary user-supplied globs are
-safe. The scanner finding and #69 remain open until a compatible upstream serving
-dependency or reviewed maintained adapter resolves every affected copy. Never
-force minimatch 11 over the legacy function API or lower audit severity locally.
+safe. GitHub narrowed GHSA-g3hv-75wg-m249 to `>=7.0.0 <11.0.1`, excluding the
+installed 3.x tree. Keep the resource guard until it can be reviewed with a
+maintained serving dependency and the static-serving checks pass.
 
 Dependency entrypoints apply/check all local mitigations through
-`scripts/patch-dependencies.cjs`. The separate deepmerge 4.3.1 mitigation for
-GHSA-gcqx-w48m-w2h4 verifies SHA-256 for its source, CommonJS and UMD entrypoints
+`scripts/patch-dependencies.cjs`. The deepmerge 4.3.1 guard verifies SHA-256 for
+its source, CommonJS and UMD entrypoints
 before replacing destination assignments with own data properties. This prevents
 prototype setters from changing the returned object's prototype, while retaining
 symbols, cloning, custom merge and array options. Tests cover unexpected source,
 missing patch, unknown version, prototype behavior and normal SVG optimization.
-It does not change the package version or close the upstream audit finding.
-Remove it only after a compatible upstream fix or reviewed replacement resolves
-every affected copy and the install, security, SVG and visual gates pass.
+GitHub withdrew GHSA-gcqx-w48m-w2h4. Keep the guard as defense in depth until
+its removal is reviewed with install, security, SVG and visual verification.
 
-GHSA-vfj7-8cjw-p6xm has no upstream fixed release as of 2026-10-18.
+GitHub withdrew GHSA-vfj7-8cjw-p6xm. The local depth guard remains in use.
 `scripts/patch-braces.cjs` adds a 100-level parser stack bound and iterative AST
 validation to installed braces 3.0.3. It verifies the original SHA-256 of each
 modified file, checks every installed lockfile path, and rejects unknown sources
@@ -174,11 +179,9 @@ is not a substitute for the guarded repository entrypoints.
 
 `npm run test:security` verifies the patch, ordinary glob semantics, hostile
 nesting/direct ASTs, worker compatibility, and all locked fixed-version pins.
-CI and Pages both run this gate. Do not dismiss the braces alert as fixed or
-renumber the dependency to hide it: npm audit and Dependabot still correctly
-report the unpatched upstream version and its dependent packages. Remove this
-mitigation only after an upstream fix is installed, its depth tests pass, and
-clean installs, file watching, content selection and bilingual builds pass.
+CI and Pages both run this gate. Review the depth guard with any change to the
+installed parser and verify depth bounds, file watching, content selection and
+bilingual builds.
 See [dependency security review](dependency-security.md) for evidence and scope.
 
 ## Upgrade workflow
