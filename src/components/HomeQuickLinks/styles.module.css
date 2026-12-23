@@ -1,7 +1,7 @@
 .quickLinks {
-  max-width: 54rem;
-  margin-top: clamp(1.4rem, 3vw, 2rem);
-  padding-top: 0.55rem;
+  max-width: 100%;
+  margin-top: 0;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--site-border);
 }
 
