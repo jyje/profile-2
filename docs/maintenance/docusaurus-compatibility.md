@@ -7,7 +7,8 @@ maintenance obligations, not a guarantee of compatibility with future releases.
 ## Baseline and sources of truth
 
 At this policy's introduction, the host targets Docusaurus 3.10.2, React 19,
-and Node 26. `.nvmrc` selects 26.10.0 while CI/Pages select major 26. Consult
+and Node 26. `.nvmrc` selects the Docker build stage's Node release, while
+CI/Pages select major 26. Consult
 [package.json](../../package.json), [package-lock.json](../../package-lock.json),
 [.nvmrc](../../.nvmrc), and the workflow files for the actual current versions.
 
@@ -140,10 +141,10 @@ path, runtime/build-only exposure, compatibility evidence, and removal condition
 in the upgrade PR. The legacy pins above do not substitute for a fresh advisory
 review and are not proof that the complete dependency tree is vulnerability-free.
 
-### Temporary braces depth mitigation
+### Local dependency hardening
 
 The legacy serve-handler dependency still pins minimatch 3.1.5. Its local
-GHSA-g3hv-75wg-m249 mitigation verifies the original source hash, retains the 3.x
+resource guard verifies the original source hash, retains the 3.x
 API and caps patterns at 8192 characters, 128 path components and 16 globstars.
 Patterns may contain at most 32 opening braces. Brace expansion requests one
 result beyond the 256-result budget so overflow is rejected rather than silently
@@ -153,22 +154,21 @@ globparts are checked before allocation against an 8192
 part budget. Oversized configuration patterns throw a controlled error; ordinary
 shallow serving patterns keep upstream behavior. These intentionally narrower
 development/preview limits are not a proof that arbitrary user-supplied globs are
-safe. The scanner finding and #69 remain open until a compatible upstream serving
-dependency or reviewed maintained adapter resolves every affected copy. Never
-force minimatch 11 over the legacy function API or lower audit severity locally.
+safe. GitHub narrowed GHSA-g3hv-75wg-m249 to `>=7.0.0 <11.0.1`, excluding the
+installed 3.x tree. Keep the resource guard until it can be reviewed with a
+maintained serving dependency and the static-serving checks pass.
 
 Dependency entrypoints apply/check all local mitigations through
-`scripts/patch-dependencies.cjs`. The separate deepmerge 4.3.1 mitigation for
-GHSA-gcqx-w48m-w2h4 verifies SHA-256 for its source, CommonJS and UMD entrypoints
+`scripts/patch-dependencies.cjs`. The deepmerge 4.3.1 guard verifies SHA-256 for
+its source, CommonJS and UMD entrypoints
 before replacing destination assignments with own data properties. This prevents
 prototype setters from changing the returned object's prototype, while retaining
 symbols, cloning, custom merge and array options. Tests cover unexpected source,
 missing patch, unknown version, prototype behavior and normal SVG optimization.
-It does not change the package version or close the upstream audit finding.
-Remove it only after a compatible upstream fix or reviewed replacement resolves
-every affected copy and the install, security, SVG and visual gates pass.
+GitHub withdrew GHSA-gcqx-w48m-w2h4. Keep the guard as defense in depth until
+its removal is reviewed with install, security, SVG and visual verification.
 
-GHSA-vfj7-8cjw-p6xm has no upstream fixed release as of 2026-10-18.
+GitHub withdrew GHSA-vfj7-8cjw-p6xm. The local depth guard remains in use.
 `scripts/patch-braces.cjs` adds a 100-level parser stack bound and iterative AST
 validation to installed braces 3.0.3. It verifies the original SHA-256 of each
 modified file, checks every installed lockfile path, and rejects unknown sources
@@ -179,11 +179,9 @@ is not a substitute for the guarded repository entrypoints.
 
 `npm run test:security` verifies the patch, ordinary glob semantics, hostile
 nesting/direct ASTs, worker compatibility, and all locked fixed-version pins.
-CI and Pages both run this gate. Do not dismiss the braces alert as fixed or
-renumber the dependency to hide it: npm audit and Dependabot still correctly
-report the unpatched upstream version and its dependent packages. Remove this
-mitigation only after an upstream fix is installed, its depth tests pass, and
-clean installs, file watching, content selection and bilingual builds pass.
+CI and Pages both run this gate. Review the depth guard with any change to the
+installed parser and verify depth bounds, file watching, content selection and
+bilingual builds.
 See [dependency security review](dependency-security.md) for evidence and scope.
 
 ## Upgrade workflow
