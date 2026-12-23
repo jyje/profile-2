@@ -4,7 +4,9 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
 import curation from '@site/src/generated/curation.json';
+import tagRegistryData from '@site/src/generated/tags.json';
 import {localDate, pickForDay, type CuratedItem} from '@site/src/utils/daily-curation';
+import HomeDiagram from '@site/src/components/HomeDiagram';
 import HomeQuickLinks from '@site/src/components/HomeQuickLinks';
 import {IconArticle, IconBooks, IconBriefcase, IconFileCv, IconFlask, IconRefresh, IconTrophy, IconUserCircle} from '@tabler/icons-react';
 import styles from './index.module.css';
@@ -14,9 +16,19 @@ type Catalog = {
   counts: {dailyRandom: number; latestBlog: number; latestUpdated: number};
 };
 
+type TagRegistry = {
+  tags?: Record<string, {label?: string}>;
+};
+
 type Recommendation = {
   item: CuratedItem;
   role: 'daily-random' | 'recent-blog' | 'recent-update' | 'random-selection';
+};
+
+type ExploreItem = {
+  to: string;
+  label: string;
+  description: string;
 };
 
 type Copy = {
@@ -36,9 +48,13 @@ type Copy = {
   refreshTooltip: string;
   blog: string;
   wiki: string;
+  exploreItems: ExploreItem[];
 };
 
 const CATALOG = curation as Catalog;
+const TAG_REGISTRY = (tagRegistryData as TagRegistry)?.tags ?? {};
+const TAG_COUNT = Object.keys(TAG_REGISTRY).length;
+
 const COPY: Record<string, Copy> = {
   ko: {
     description: 'AI와 클라우드에 대한 지식과 경험을 기록합니다.',
@@ -57,6 +73,12 @@ const COPY: Record<string, Copy> = {
     refreshTooltip: 'Fisher-Yates 셔플: 새로고침할 때 오늘 날짜와 횟수를 시드로 글 네 편을 무작위 선택합니다.',
     blog: '블로그',
     wiki: '위키',
+    exploreItems: [
+      {to: '/blog', label: '블로그', description: '경험과 배움, 회고의 기록'},
+      {to: '/wiki', label: '지식 위키', description: '태그와 그래프로 연결된 참고 노트'},
+      {to: '/labs', label: '실험실', description: '진행 중인 인터페이스 실험'},
+      {to: '/about/portfolio', label: '소개 & 포트폴리오', description: '배경, 작업 영역, 주요 프로젝트'},
+    ],
   },
   en: {
     description: 'Notes on my knowledge and experience in AI and cloud.',
@@ -75,8 +97,18 @@ const COPY: Record<string, Copy> = {
     refreshTooltip: 'Fisher-Yates shuffle: each refresh uses today’s date and refresh count to choose four random reads.',
     blog: 'Blog',
     wiki: 'Wiki',
+    exploreItems: [
+      {to: '/blog', label: 'Blog', description: 'Engineering write-ups and retrospectives'},
+      {to: '/wiki', label: 'Knowledge Wiki', description: 'Notes connected by tags and graphs'},
+      {to: '/labs', label: 'Labs', description: 'Experimental UI demos and sandboxes'},
+      {to: '/about/portfolio', label: 'About & Portfolio', description: 'Background, focus areas, and selected work'},
+    ],
   },
 };
+
+function tagLabel(slug: string): string {
+  return TAG_REGISTRY[slug]?.label ?? slug;
+}
 
 function formatDate(day: string, locale: string): string {
   const date = new Date(day.includes('T') ? day : day + 'T12:00:00');
@@ -153,15 +185,16 @@ function recommendationsForDay(
 
 function ItemMeta({item, locale, label, role}: {item: CuratedItem; locale: string; label: string; role: Recommendation['role']}) {
   const showUpdated = role === 'recent-update' || item.kind === 'wiki';
+  const badgeClass = item.kind === 'wiki' ? `${styles.kindBadge} ${styles.kindWiki}` : styles.kindBadge;
   return (
     <span className={styles.itemMeta}>
-      <span>{label}</span>
+      <span className={badgeClass}>{label}</span>
       {showUpdated && item.lastUpdatedAt && (
-        <span>
+        <span className={styles.metaDate}>
           {formatDate(item.lastUpdatedAt, locale)} {locale === 'ko' ? '수정됨' : 'Updated'}
         </span>
       )}
-      {!showUpdated && item.date && <span>{formatDate(item.date, locale)}</span>}
+      {!showUpdated && item.date && <span className={styles.metaDate}>{formatDate(item.date, locale)}</span>}
     </span>
   );
 }
@@ -217,28 +250,40 @@ export default function Home(): ReactNode {
       <main>
         <section className={styles.hero} aria-labelledby="home-title">
           <div className={`container ${styles.heroInner}`}>
-            <h1 className={styles.siteTitle} id="home-title">jyje.online</h1>
-            <p className={styles.introduction}>{copy.introduction}</p>
-            <p className={styles.author} id="home-author">
-              {'- '}
-              {locale === 'ko' ? (
-                <><span>{copy.identity}</span>{' '}<Link to="/about" rel="author"><strong>{copy.authorName}</strong></Link></>
-              ) : (
-                <><Link to="/about" rel="author"><strong>{copy.authorName}</strong></Link>{', '}<span>{copy.identity}</span></>
-              )}
-            </p>
-            <HomeQuickLinks
-              ariaLabel={locale === 'ko' ? '사이트 메뉴' : 'Site navigation'}
-              items={[
-                {to: '/about', label: copy.about, icon: <IconUserCircle size={22} stroke={1.75} />, emphasis: true},
-                {to: '/about/resume', label: copy.resume, icon: <IconFileCv size={22} stroke={1.75} />, groupEnd: true},
-                {to: '/blog', label: copy.blog, icon: <IconArticle size={22} stroke={1.75} />, emphasis: true},
-                {to: '/tags/careers', label: copy.experience, icon: <IconBriefcase size={22} stroke={1.75} />},
-                {to: '/tags/achievements', label: copy.achievements, icon: <IconTrophy size={22} stroke={1.75} />, groupEnd: true},
-                {to: '/wiki', label: copy.wiki, icon: <IconBooks size={22} stroke={1.75} />, emphasis: true, groupEnd: true},
-                {to: '/labs', label: copy.labs, icon: <IconFlask size={22} stroke={1.75} />, emphasis: true},
-              ]}
-            />
+            <div className={styles.heroContent}>
+              <h1 className={styles.siteTitle} id="home-title">jyje.online</h1>
+              <p className={styles.introduction}>{copy.introduction}</p>
+              <p className={styles.author} id="home-author">
+                {'- '}
+                {locale === 'ko' ? (
+                  <><span>{copy.identity}</span>{' '}<Link to="/about" rel="author"><strong>{copy.authorName}</strong></Link></>
+                ) : (
+                  <><Link to="/about" rel="author"><strong>{copy.authorName}</strong></Link>{', '}<span>{copy.identity}</span></>
+                )}
+              </p>
+            </div>
+            <div className={styles.heroVisual}>
+              <HomeDiagram
+                blogCount={pools.blog.length}
+                wikiCount={pools.wiki.length}
+                tagCount={TAG_COUNT}
+                locale={locale}
+              />
+            </div>
+            <div className={styles.heroLinks}>
+              <HomeQuickLinks
+                ariaLabel={locale === 'ko' ? '사이트 메뉴' : 'Site navigation'}
+                items={[
+                  {to: '/about', label: copy.about, icon: <IconUserCircle size={22} stroke={1.75} />, emphasis: true},
+                  {to: '/about/resume', label: copy.resume, icon: <IconFileCv size={22} stroke={1.75} />, groupEnd: true},
+                  {to: '/blog', label: copy.blog, icon: <IconArticle size={22} stroke={1.75} />, emphasis: true},
+                  {to: '/tags/careers', label: copy.experience, icon: <IconBriefcase size={22} stroke={1.75} />},
+                  {to: '/tags/achievements', label: copy.achievements, icon: <IconTrophy size={22} stroke={1.75} />, groupEnd: true},
+                  {to: '/wiki', label: copy.wiki, icon: <IconBooks size={22} stroke={1.75} />, emphasis: true, groupEnd: true},
+                  {to: '/labs', label: copy.labs, icon: <IconFlask size={22} stroke={1.75} />, emphasis: true},
+                ]}
+              />
+            </div>
           </div>
         </section>
 
@@ -263,23 +308,50 @@ export default function Home(): ReactNode {
                 <span>{copy.refreshRecommendations}</span>
               </button>
             </div>
-            <ul className={styles.recommendationList} aria-live="polite">
+            <ul className={styles.recommendationGrid} aria-live="polite">
               {recommendations.map(({item, role}) => (
-                <li key={item.id}>
+                <li key={item.id} className={styles.recommendationCard}>
                   <a
                     className={styles.recommendationLink}
                     href={rootBase + (locale === 'en' && item.sourceLocale === 'ko' ? `/en${item.url}` : item.url).slice(1)}
                   >
-                    <span className={styles.recommendationBody}>
+                    <span className={styles.cardHeader}>
                       <ItemMeta item={item} locale={locale} role={role} label={item.kind === 'blog' ? copy.blog : copy.wiki} />
-                      <strong className={styles.recommendationTitle}>{item.title}</strong>
-                      {item.description && <span className={styles.recommendationDescription}>{item.description}</span>}
+                      <span className={styles.cardActions}>
+                        <span className={styles.arrow} aria-hidden="true">↗</span>
+                      </span>
                     </span>
-                    <span className={styles.arrow} aria-hidden="true">↗</span>
+                    <strong className={styles.recommendationTitle}>{item.title}</strong>
+                    {item.description ? (
+                      <span className={styles.recommendationDescription}>{item.description}</span>
+                    ) : item.tags.length > 0 && (
+                      <span className={styles.tagRow}>
+                        {item.tags.slice(0, 3).map((slug) => (
+                          <span key={slug} className={styles.tagChip}>{tagLabel(slug)}</span>
+                        ))}
+                      </span>
+                    )}
                   </a>
                   {locale === 'en' && item.sourceLocale === 'ko' && (
                     <a className={styles.sourceFlagLink} href={rootBase + item.url.slice(1)} aria-label="Open Korean page" title="Open Korean page">🇰🇷</a>
                   )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.explore} aria-labelledby="home-explore">
+            <p className={styles.kicker} id="home-explore">02 / Explore</p>
+            <ul className={styles.exploreGrid}>
+              {copy.exploreItems.map((entry) => (
+                <li key={entry.to}>
+                  <Link className={styles.exploreLink} to={entry.to}>
+                    <span className={styles.exploreHeading}>
+                      <strong>{entry.label}</strong>
+                      <span className={styles.exploreArrow} aria-hidden="true">↗</span>
+                    </span>
+                    <span className={styles.exploreDescription}>{entry.description}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
