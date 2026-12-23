@@ -21,7 +21,7 @@ Shadow DOM design system. Nothing here restores private public-source documents.
 | CONTENT-002 | Authored titles; blog bodies do not duplicate their native h1. Heading-rank migration preserves text and IDs |
 | CONTENT-003 | One non-brain emoji for wiki titles/categories, identical in translations, including ignored notes |
 | CONTENT-004 | Structured fences share their schema with the Remark renderer |
-| FORMAT-001 | Pinned Prettier 3.9.10 and format-v1.json; preserve prose wrapping and do not reformat embedded code |
+| FORMAT-001 | Pinned Prettier 3.10.2 and format-v1.json; preserve prose wrapping and do not reformat embedded code |
 
 These are targeted checks, not full WCAG, contrast, prose-quality or CSS
 correctness certification. Keyboard/touch, both themes, content extremes and
