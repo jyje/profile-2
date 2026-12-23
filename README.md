@@ -84,3 +84,47 @@ on a trusted network. Labs needs its separately running remote app.
 - [Site operations](docs/maintenance/site-operations.md): edit content, develop, verify, and publish.
 - [Docusaurus compatibility and upgrades](docs/maintenance/docusaurus-compatibility.md): integration boundaries, dependency policy, upgrade gates, and rollback.
 - [Vue Labs integration](src/components/FederatedLabs/INTEGRATION.md): run and configure the independent remote.
+
+## Optimization
+
+GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages when a GitHub Release tag is published. Each release archives immutable SVG gauges on `lighthouse-results` and updates both the Release page and the tables below with revision-pinned image links. Full reports are available in the [Lighthouse workflow artifacts](https://github.com/jyje/profile-2/actions/workflows/lighthouse.yaml).
+
+### English
+
+<!-- lighthouse:en -->
+
+Release [`v0.1.0-alpha.1`](https://github.com/jyje/profile-2/releases/tag/v0.1.0-alpha.1)
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 98 | 100 | 100 | 100 | 1.35 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.28 s |
+
+<!-- /lighthouse:en -->
+
+### Korean
+
+<!-- lighthouse:ko -->
+
+Release [`v0.1.0-alpha.1`](https://github.com/jyje/profile-2/releases/tag/v0.1.0-alpha.1)
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile-2/255ac595e9e52d8e95a877e1e695e49f1fc9b40c/releases/v0.1.0-alpha.1/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 100 | 100 | 100 | 100 | 1.35 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.29 s |
+
+<!-- /lighthouse:ko -->

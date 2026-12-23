@@ -8,3 +8,4 @@ i18n/en/docusaurus-plugin-content-blog/
 i18n/en/docusaurus-plugin-content-docs/
 hidden/
 .playwright-mcp/
+.lighthouse/
