@@ -121,7 +121,7 @@ version policies. Keep this inventory synchronized whenever an override changes.
 | Override | Current reason and removal gate |
 | --- | --- |
 | `@docusaurus/core` -> `tinypool` 2.1.2 | Fix GHSA-5gmw-xhrv-c9v3 and GHSA-85c8-ppgw-ccpr. This crosses core's declared 1.x range, so the worker contract test and a real two-worker bilingual SSG build are required. Remove when aligned official Docusaurus packages resolve a patched worker pool without this override. |
-| `postcss-selector-parser` -> 7.1.6 | Fix GHSA-rj75-hqrm-r3gf, including cssnano's remaining 6.x paths. Verify CSS modules, minification and static output. Remove when all upstream paths resolve patched versions. |
+| `postcss-selector-parser` -> 7.1.8 | Fix GHSA-rj75-hqrm-r3gf and GHSA-67xj-gfww-g738, including cssnano's remaining 6.x paths. Verify CSS modules, minification and static output. Remove when all upstream paths resolve patched versions. |
 | `@module-federation/dts-plugin` -> `adm-zip` 0.6.1 | Existing advisory mitigation described in the Labs integration guide. Remove only when the parent resolves a patched version without the override and federation tests/builds pass. |
 | `@module-federation/dts-plugin` -> `undici` 7.30.1 | Fix the 7.29.1 advisory set tracked in #66 without downgrading federation. Same-major patch, Node 26 compatible. Remove when the parent pins a patched release and clean install, federation and bilingual build checks pass without the override. |
 | `copy-webpack-plugin` and `css-minimizer-webpack-plugin` -> `serialize-javascript` 7.1.3 | Fix GHSA-m5mm-p8h7-m29v. Crosses both callers' declared 6.x ranges; retain CJS/callable-function and escaping tests plus real CSS/minification and bilingual build checks. Remove when both parents resolve patched supported versions without the overrides. |
@@ -130,6 +130,11 @@ version policies. Keep this inventory synchronized whenever an override changes.
 | `semver` 6.3.2 and 7.8.6, `ws` 7.5.14 and 8.23.0 | Keep each installed major line while resolving its security advisory. Remove each pin when all callers in that major resolve a fixed release. |
 | `css-what` 8.1.0 and `parse5` 8.1.1 | Security updates across declared ranges in selector consumers, SVG processing, local search indexing and HTML processing. Verify both locales, content transforms, SVGs, search results and browser captures on Node 26. Remove when the parent packages resolve fixed versions. |
 | `websocket-driver` 0.8.3 | Security update across SockJS's declared 0.7 range. Verify the development WebSocket transport and HMR. Remove when the parents resolve a fixed version. |
+
+Build-time `domutils` advisories (tracked in #114) remain un-overridden because no
+patched `2.x`/`3.x` release exists and `domutils@4.1.2` removes `isTag` from the
+module namespace, breaking `cheerio-select@2.1.0` and `css-select@5.2.2`. Revisit
+when upstream consumers adopt `domutils >= 4.1.0` or publish backported fixes.
 
 For an override addition or revision, record the advisory URL/ID, affected dependency
 path, runtime/build-only exposure, compatibility evidence, and removal condition
