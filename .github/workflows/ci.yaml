@@ -69,6 +69,9 @@ jobs:
       - name: Verify container source and publication contracts
         run: npm run test:container
 
+      - name: Verify Lighthouse workflow and report contracts
+        run: npm run test:lighthouse
+
       - name: Build all locales for GitHub Pages
         run: npm run build
         env:
