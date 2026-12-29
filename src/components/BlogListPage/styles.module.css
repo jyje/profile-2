@@ -1,7 +1,31 @@
 .controls {
   display: flex;
-  justify-content: flex-end;
-  margin-bottom: var(--site-space-5);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--site-space-4);
+  margin-bottom: var(--site-space-8);
+}
+
+.headingGroup {
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--ifm-font-color-base);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pageSubtitle {
+  margin: var(--site-space-2) 0 0;
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  word-break: keep-all;
 }
 
 .toggle {
@@ -9,14 +33,15 @@
   align-items: center;
   gap: var(--site-space-1);
   padding: var(--site-space-1);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
-  background: var(--ifm-background-color);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface);
 }
 
 .toggleButton {
-  min-height: 2.5rem;
-  padding: 0 0.85rem;
+  min-height: var(--site-space-8);
+  padding: 0 var(--site-space-3);
+  border-radius: var(--site-radius-sm);
 }
 
 .yearGroup {
@@ -26,7 +51,10 @@
 .yearHeading {
   margin: 0 0 var(--site-space-4);
   color: var(--ifm-font-color-base);
-  font-size: 1.5rem;
+  font-family: var(--site-font-utility);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   line-height: 1.3;
 }
 
@@ -39,39 +67,41 @@
 .list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
+  border-top: 1px solid var(--site-border);
 }
 
 .listItem {
-  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  border-bottom: 1px solid var(--site-border);
 }
 
 .listLink {
   display: grid;
-  grid-template-columns: minmax(5.25rem, 7rem) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--site-space-4);
-  padding: var(--site-space-4) var(--site-space-1);
-  border-radius: var(--ifm-global-radius);
+  padding: var(--site-space-4) var(--site-space-2);
+  border-radius: var(--site-radius-md);
   color: inherit;
   text-decoration: none;
+  transition: background-color var(--site-duration-fast) var(--site-ease);
 }
 
 .listLink:hover {
-  background: var(--ifm-color-emphasis-100);
+  background: var(--site-surface);
   color: inherit;
   text-decoration: none;
 }
 
 .listLink:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
+  outline: 2px solid var(--site-accent);
   outline-offset: -2px;
 }
 
 .listDate {
-  padding-top: 0.15rem;
   color: var(--site-muted);
-  font-size: 0.825rem;
+  font-family: var(--site-font-utility);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -83,42 +113,47 @@
 .listTitle {
   margin: 0;
   color: var(--ifm-font-color-base);
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: color var(--site-duration-fast) var(--site-ease);
 }
 
 .listLink:hover .listTitle {
-  color: var(--ifm-color-primary);
+  color: var(--site-accent);
 }
 
 .listSummary {
-  margin: 0.35rem 0 0;
+  margin: var(--site-space-1) 0 0;
   color: var(--site-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-global-radius);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-color);
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color var(--site-duration-fast) var(--site-ease), background-color var(--site-duration-fast) var(--site-ease);
 }
 
 .card:hover,
 .card:focus-within {
-  border-color: var(--ifm-color-primary);
-  transform: translateY(-2px);
+  border-color: var(--site-accent);
+  background: var(--site-surface);
 }
 
 .cardImage {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--ifm-color-emphasis-100);
+  background: var(--site-surface);
 }
 
 .cardImage img {
@@ -146,7 +181,7 @@
 }
 
 .cardLink:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
+  outline: 2px solid var(--site-accent);
   outline-offset: -3px;
 }
 
@@ -154,14 +189,16 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: var(--site-space-4);
+  gap: var(--site-space-2);
+  padding: var(--site-space-5);
 }
 
 .cardDate {
   color: var(--site-muted);
+  font-family: var(--site-font-utility);
   font-size: 0.75rem;
-  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 .cardTitle {
@@ -169,9 +206,10 @@
   overflow: hidden;
   margin: 0;
   color: var(--ifm-font-color-base);
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -182,7 +220,8 @@
   margin: 0;
   color: var(--site-muted);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  word-break: keep-all;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -196,27 +235,34 @@
 .loadMoreButton {
   min-height: 2.75rem;
   padding: 0 var(--site-space-6);
+  border-radius: var(--site-radius-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .listLink,
+  .listTitle,
   .card {
     transition: none;
   }
 }
 
 @media (max-width: 576px) {
+  .controls {
+    margin-bottom: var(--site-space-6);
+  }
+
   .yearGroup {
     margin-bottom: var(--site-space-10);
   }
 
   .yearHeading {
-    font-size: 1.3rem;
+    font-size: 1.125rem;
   }
 
   .listLink {
     grid-template-columns: 5rem minmax(0, 1fr);
     gap: var(--site-space-3);
-    padding-block: 0.85rem;
+    padding-block: var(--site-space-3);
   }
 
   .listTitle {
@@ -224,6 +270,6 @@
   }
 
   .toggleButton {
-    padding-inline: 0.7rem;
+    padding-inline: var(--site-space-3);
   }
 }

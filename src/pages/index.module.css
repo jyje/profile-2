@@ -9,28 +9,29 @@
 
 .siteTitle {
   max-width: 100%;
-  margin: 0 0 0.9rem;
-  font-size: clamp(2rem, calc(1rem + 4.8vw), 4.25rem);
-  font-weight: 780;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  margin: 0 0 var(--site-space-3);
+  font-size: clamp(2rem, calc(1rem + 4.8vw), 4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   white-space: nowrap;
 }
 
 .introduction {
-  max-width: 46rem;
+  max-width: 44rem;
   margin: 0;
-  color: var(--site-muted);
-  font-size: clamp(1rem, calc(0.92rem + 0.4vw), 1.15rem);
-  line-height: 1.75;
+  color: var(--site-text-secondary);
+  font-size: clamp(1rem, calc(0.92rem + 0.35vw), 1.125rem);
+  line-height: 1.7;
   text-wrap: pretty;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .author {
-  margin: 0.65rem 0 0;
+  margin: var(--site-space-3) 0 0;
   color: var(--site-muted);
-  font-size: clamp(0.8rem, calc(0.72rem + 0.35vw), 0.95rem);
+  font-size: clamp(0.8125rem, calc(0.75rem + 0.25vw), 0.9375rem);
   line-height: 1.6;
 }
 
@@ -49,13 +50,13 @@
 
 .main {
   max-width: 76rem;
-  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 3.5vw, 3rem);
   padding-bottom: var(--site-space-16);
 }
 
 .streamLayout {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(17rem, 3fr);
+  grid-template-columns: minmax(0, 7fr) minmax(17.5rem, 3fr);
   gap: var(--site-space-12);
 }
 
@@ -74,19 +75,19 @@
 .sectionTitle {
   margin: 0;
   color: var(--site-muted);
-  font-family: var(--site-font-utility);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 .moreLink {
   color: var(--site-muted);
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--site-duration-fast) var(--site-ease);
 }
 
 .moreLink:hover {
@@ -135,24 +136,29 @@
   color: var(--site-muted);
   font-family: var(--site-font-utility);
   font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 .streamTitle {
   display: block;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.4;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  text-wrap: balance;
+  word-break: keep-all;
   overflow-wrap: anywhere;
-  transition: color 140ms ease;
+  transition: color var(--site-duration-fast) var(--site-ease);
 }
 
 .streamDesc {
   display: block;
   margin-top: var(--site-space-2);
   color: var(--site-muted);
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
@@ -162,15 +168,17 @@
   align-items: center;
   justify-content: center;
   margin-top: var(--site-space-5);
-  min-width: 2rem;
-  min-height: 2rem;
+  min-width: var(--site-space-8);
+  min-height: var(--site-space-8);
   border: 1px solid var(--site-border);
-  border-radius: 0.3rem;
+  border-radius: var(--site-radius-sm);
   text-decoration: none;
+  transition: border-color var(--site-duration-fast) var(--site-ease), background-color var(--site-duration-fast) var(--site-ease);
 }
 
 .sourceFlagLink:hover {
   border-color: var(--site-accent);
+  background-color: var(--site-surface);
   text-decoration: none;
 }
 
@@ -182,7 +190,7 @@
 }
 
 .sidebarBlock {
-  padding-top: var(--site-space-5);
+  padding-top: var(--site-space-6);
   border-top: 1px solid var(--site-border);
 }
 
@@ -205,6 +213,7 @@
   display: block;
   color: var(--ifm-font-color-base);
   text-decoration: none;
+  transition: color var(--site-duration-fast) var(--site-ease);
 }
 
 .entryLink:hover {
@@ -220,9 +229,10 @@
 }
 
 .entryTitle {
-  font-size: 0.94rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
   line-height: 1.45;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
@@ -230,15 +240,18 @@
   flex: 0 0 auto;
   color: var(--site-muted);
   font-family: var(--site-font-utility);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .entryDesc {
   display: block;
-  margin-top: var(--site-space-1);
+  margin-top: var(--site-space-2);
   color: var(--site-muted);
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .randomHeader {
@@ -252,21 +265,23 @@
 .shuffleButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--site-space-1);
+  min-height: var(--site-space-8);
   padding: var(--site-space-1) var(--site-space-2);
   border: 1px solid var(--site-border);
-  border-radius: 0.35rem;
+  border-radius: var(--site-radius-sm);
   background: transparent;
   color: var(--site-muted);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: border-color var(--site-duration-fast) var(--site-ease), color var(--site-duration-fast) var(--site-ease), background-color var(--site-duration-fast) var(--site-ease);
 }
 
 .shuffleButton:hover {
   border-color: var(--site-accent);
+  background: var(--site-surface);
   color: var(--site-accent);
 }
 
@@ -282,11 +297,12 @@
 .topicLink {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: var(--site-space-1);
   color: var(--ifm-font-color-base);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
+  transition: color var(--site-duration-fast) var(--site-ease);
 }
 
 .topicLink:hover {
@@ -298,7 +314,8 @@
 .topicCount {
   color: var(--site-muted);
   font-family: var(--site-font-utility);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .streamLink:focus-visible,
@@ -307,7 +324,7 @@
 .moreLink:focus-visible,
 .shuffleButton:focus-visible,
 .sourceFlagLink:focus-visible {
-  border-radius: 0.25rem;
+  border-radius: var(--site-radius-sm);
   outline: 2px solid var(--site-accent);
   outline-offset: 3px;
 }
@@ -320,8 +337,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .moreLink,
   .streamTitle,
-  .shuffleButton {
+  .sourceFlagLink,
+  .entryLink,
+  .shuffleButton,
+  .topicLink {
     transition: none;
   }
 }
