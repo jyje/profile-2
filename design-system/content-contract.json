@@ -3,7 +3,7 @@
   "formatter": {
     "version": 1,
     "engine": "prettier",
-    "engineVersion": "3.10.2",
+    "engineVersion": "3.10.3",
     "config": "design-system/format-v1.json"
   },
   "blocks": {
