@@ -210,13 +210,13 @@ export default function Home(): ReactNode {
             <HomeQuickLinks
               ariaLabel={locale === 'ko' ? '사이트 메뉴' : 'Site navigation'}
               items={[
-                {to: '/about', label: copy.about, icon: <IconUserCircle size={22} stroke={1.75} />, emphasis: true},
-                {to: '/about/resume', label: copy.resume, icon: <IconFileCv size={22} stroke={1.75} />, groupEnd: true},
-                {to: '/blog', label: copy.blog, icon: <IconArticle size={22} stroke={1.75} />, emphasis: true},
-                {to: '/tags/careers', label: copy.experience, icon: <IconBriefcase size={22} stroke={1.75} />},
-                {to: '/tags/achievements', label: copy.achievements, icon: <IconTrophy size={22} stroke={1.75} />, groupEnd: true},
-                {to: '/wiki', label: copy.wiki, icon: <IconBooks size={22} stroke={1.75} />, emphasis: true, groupEnd: true},
-                {to: '/labs', label: copy.labs, icon: <IconFlask size={22} stroke={1.75} />, emphasis: true},
+                {to: '/about', label: copy.about, icon: <IconUserCircle size={18} stroke={1.5} />, emphasis: true},
+                {to: '/about/resume', label: copy.resume, icon: <IconFileCv size={18} stroke={1.5} />, groupEnd: true},
+                {to: '/blog', label: copy.blog, icon: <IconArticle size={18} stroke={1.5} />, emphasis: true},
+                {to: '/tags/careers', label: copy.experience, icon: <IconBriefcase size={18} stroke={1.5} />},
+                {to: '/tags/achievements', label: copy.achievements, icon: <IconTrophy size={18} stroke={1.5} />, groupEnd: true},
+                {to: '/wiki', label: copy.wiki, icon: <IconBooks size={18} stroke={1.5} />, emphasis: true, groupEnd: true},
+                {to: '/labs', label: copy.labs, icon: <IconFlask size={18} stroke={1.5} />, emphasis: true},
               ]}
             />
           </div>
@@ -283,7 +283,7 @@ export default function Home(): ReactNode {
                       aria-label={copy.shuffle}
                       title={copy.shuffleTooltip}
                     >
-                      <IconRefresh size={14} stroke={1.8} aria-hidden="true" />
+                      <IconRefresh size={14} stroke={1.5} aria-hidden="true" />
                       <span>{copy.shuffle}</span>
                     </button>
                   </div>

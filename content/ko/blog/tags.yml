@@ -11,7 +11,7 @@ agentic-ai:
 ai:
   label: AI
   permalink: /ai
-  description: AI and related topics 🧑‍💻
+  description: AI 시스템 및 관련 기술 노트
 aiops:
   label: AIOps
   permalink: /aiops
@@ -39,13 +39,11 @@ author:
 awards:
   label: Awards
   permalink: /awards
-  description: Awards and achievements 🎉
+  description: 수상 내역과 대외 성취 기록
 aws:
   label: AWS
   permalink: /aws
-  description: >-
-    For an in-depth understanding, this is my detailed article related to Amazon Web Services (AWS), covering its
-    features, practical applications. I focus on AWS services including EKS, EC2, S3, and more.
+  description: EKS, EC2, S3 등 Amazon Web Services 구축·운영 경험
 careers:
   label: Careers
   permalink: /careers
@@ -53,7 +51,7 @@ careers:
 certifications:
   label: Certifications
   permalink: /certifications
-  description: Professional certifications and licenses I have earned
+  description: 취득한 기술 자격증과 학습 기록
 cncf:
   label: CNCF
   permalink: /cncf
@@ -66,14 +64,11 @@ cv:
 devops:
   label: DevOps
   permalink: /devops
-  description: >-
-    Posts related to DevOps. DevOps is a set of practices that combines software development (Dev) and IT operations
-    (Ops). It aims to shorten the systems development life cycle and provide continuous delivery with high software
-    quality.
+  description: CI/CD, 인프라 자동화, 지속적 배포 실무 기록
 digital-twins:
   label: Digital_Twins
   permalink: /digital-twins
-  description: Works on Digital Twins.
+  description: 디지털 트윈 플랫폼과 공간 컴퓨팅 작업
 finops:
   label: FinOps
   permalink: /finops
@@ -83,7 +78,7 @@ fpga:
 github:
   label: GitHub
   permalink: /github
-  description: Github related posts
+  description: GitHub 워크플로와 협업 자동화 기록
 gitops:
   label: GitOps
   permalink: /gitops
@@ -99,51 +94,48 @@ hybrid-cloud:
 hyundai-autoever:
   label: Hyundai_AutoEver
   permalink: /hyundai-autoever
-  description: Works at [Hyundai AutoEver](https://www.linkedin.com/company/hyundai-autoever).
+  description: 현대오토에버에서의 AI/MLOps 플랫폼 엔지니어링 기록
 infra:
   label: Infra
   permalink: /infra
 kit:
   label: Kit
   permalink: /kit
-  description: Study in kit
+  description: 금오공과대학교 학부 학습 기록
 kubernetes:
   label: Kubernetes
   permalink: /kubernetes
-  description: Kubernetes related posts
+  description: Kubernetes 클러스터 구축·운영·보안 노트
 linkedin:
   label: LinkedIn
   permalink: /linkedin
-  description: Articles and updates shared on LinkedIn 🔗
+  description: LinkedIn에 공유한 글과 업데이트
 linux-foundation:
   label: Linux_Foundation
   permalink: /linux-foundation
-  description: Linux Foundation related posts. The cover image is from the Linux Foundation.
+  description: Linux Foundation 및 CNCF 자격·생태계 기록
 llm:
   label: LLM
   permalink: /llm
-  description: Large Language Models and Generative AI 🤖
+  description: 대규모 언어 모델(LLM)과 생성형 AI 시스템
 llmops:
   label: LLMOps
   permalink: /llmops
 math:
   label: Math
   permalink: /math
-  description: My math note
+  description: 수학 개념 정리 노트
 maxst:
   label: MAXST
   permalink: /maxst
-  description: Works at [MAXST](https://www.linkedin.com/company/maxst).
+  description: MAXST에서의 AR·디지털 트윈 플랫폼 개발 기록
 mini-pc:
   label: Mini_PC
   permalink: /mini-pc
 mlops:
   label: MLOps
   permalink: /mlops
-  description: >-
-    MLOps is a practice for collaboration and communication between data scientists and operations professionals to help
-    manage production ML (Machine Learning) lifecycles. It focuses on automation and monitoring at all steps of ML
-    system construction, including integration, testing, releasing, deployment, and infrastructure management.
+  description: 머신러닝 모델 학습·배포·모니터링 파이프라인 운영
 observability:
   label: Observability
   permalink: /observability
@@ -153,24 +145,21 @@ obsidian:
 on-premise:
   label: On_Premise
   permalink: /on-premise
-  description: >-
-    As growing public cloud services, on-premise is still a good alternative and backup plan for companies. This tag
-    covers the on-premise infrastructure, including Kubernetes, DevOps, and more. I focus on the on-premise
-    infrastructure, including bare-metal Kubernetes, Hybrid Architectures, and more.
+  description: 베어메탈 Kubernetes와 하이브리드 온프레미스 인프라 구성
 org:
   label: Org
   permalink: /org
 paper:
   label: Paper
   permalink: /paper
-  description: Paper Works
+  description: 논문 리뷰와 연구 정리
 portfolio:
   label: Portfolio
   permalink: /portfolio
 postech:
   label: POSTECH
   permalink: /postech
-  description: Study in POSTECH
+  description: POSTECH 대학원 학습·연구 기록
 posts:
   label: Posts
   permalink: /posts
@@ -180,33 +169,30 @@ python:
 raspberry-pi:
   label: Raspberry_Pi
   permalink: /raspberry-pi
-  description: >-
-    Raspberry Pi is a arm based single board computer that is popular among hobbyists and educators. It is used in a
-    wide range of projects from home automation to robotics. I use pies for various projects and will be sharing my
-    experiences here.
+  description: 라즈베리파이 기반 홈랩·엣지 클러스터 구축 기록
 rating:
   label: Rating
   permalink: /rating
-  description: Research on Rating Systems
+  description: 평점·레이팅 시스템 연구 기록
 recap:
   label: Recap
   permalink: /recap
-  description: Posts looking back on the period's achievements, experiences, and lessons learned.
+  description: 기간별 성취, 경험, 배움을 돌아보는 회고
 sdk:
   label: SDK
   permalink: /sdk
 security:
   label: Security
   permalink: /security
-  description: Security related posts
+  description: 클라우드 네이티브 및 시스템 보안 노트
 slam:
   label: SLAM
   permalink: /slam
 tech-note:
   label: Tech_Note
   permalink: /tech-note
-  description: Technical notes
+  description: 실무에서 다시 참고하는 기술 노트
 thesis:
   label: Thesis
   permalink: /thesis
-  description: Thesis for degree
+  description: 학위 논문 및 연구 성과

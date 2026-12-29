@@ -1,6 +1,6 @@
 .site-about-page .about-hero {
   margin-inline: -1rem;
-  padding: 5.5rem 0 4.5rem;
+  padding: var(--site-space-10) 0 var(--site-space-10);
   background: var(--site-surface);
   border-bottom: 1px solid var(--site-border);
 }
@@ -8,62 +8,68 @@
 .site-about-page .about-eyebrow {
   margin: 0;
   color: var(--site-accent);
-  font-family: var(--site-font-utility);
-  font-size: 0.8rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.site-about-page .about-name {
-  margin: var(--site-space-4) 0 var(--site-space-2);
-  font-size: clamp(3.25rem, 8vw, 6.5rem);
-  font-weight: 800;
-  letter-spacing: -0.065em;
-  line-height: 1;
-}
-
-.site-about-page .about-lead {
-  max-width: 52rem;
-  margin: var(--site-space-6) 0;
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1.4;
 }
 
+.site-about-page .about-name {
+  margin: var(--site-space-3) 0 var(--site-space-3);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.site-about-page .about-lead {
+  max-width: 48rem;
+  margin: var(--site-space-4) 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
 .site-about-page .about-intro {
-  max-width: 45rem;
-  color: var(--site-muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
+  max-width: 44rem;
+  color: var(--site-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .site-about-page .about-intro p {
-  margin: 0 0 0.8rem;
+  margin: 0 0 var(--site-space-3);
 }
 
 .site-about-page .about-contact {
   display: inline-flex;
   align-items: center;
   gap: var(--site-space-2);
-  margin-top: var(--site-space-4);
-  font-weight: 650;
+  margin-top: var(--site-space-3);
+  font-weight: 600;
 }
 
 .site-about-page .about-main {
   max-width: 72rem;
   padding-top: var(--site-space-4);
-  padding-bottom: 5rem;
+  padding-bottom: var(--site-space-16);
 }
 
 .site-about-page .about-section {
-  margin-top: 4.5rem;
+  margin-top: var(--site-space-12);
 }
 
 .site-about-page .about-section h2 {
-  margin: 0 0 1.8rem;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-  letter-spacing: -0.035em;
+  margin: 0 0 var(--site-space-6);
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .site-about-page .about-case {
@@ -73,13 +79,14 @@
 
 .site-about-page .about-case p,
 .site-about-page .about-case ul {
-  max-width: 52rem;
-  line-height: 1.8;
+  max-width: 48rem;
+  line-height: 1.75;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .site-about-page .about-case li {
-  margin-bottom: 0.65rem;
+  margin-bottom: var(--site-space-3);
 }
 
 .site-about-page .about-request-actions {
@@ -98,39 +105,40 @@
 
 .site-about-page .about-links > a {
   display: flex;
-  min-height: 9rem;
+  min-height: 8rem;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.35rem;
+  padding: var(--site-space-5);
   border: 1px solid var(--site-border);
-  border-radius: 0.45rem;
+  border-radius: var(--site-radius-lg);
   color: var(--ifm-font-color-base);
   background: var(--site-surface);
   text-decoration: none;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color var(--site-duration-fast) var(--site-ease), background-color var(--site-duration-fast) var(--site-ease);
 }
 
 .site-about-page .about-links > a:hover {
   border-color: var(--site-accent);
+  background: var(--site-surface-raised);
   color: var(--ifm-font-color-base);
-  transform: translateY(-2px);
 }
 
 .site-about-page .about-links > a > span {
   color: var(--site-accent);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .site-about-page .about-links small {
   color: var(--site-muted);
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  word-break: keep-all;
 }
 
 @media (max-width: 700px) {
   .site-about-page .about-hero {
-    padding: 3.5rem 0;
+    padding: var(--site-space-8) 0;
   }
 
   .site-about-page .about-links {
@@ -141,9 +149,5 @@
 @media (prefers-reduced-motion: reduce) {
   .site-about-page .about-links > a {
     transition: none;
-  }
-
-  .site-about-page .about-links > a:hover {
-    transform: none;
   }
 }

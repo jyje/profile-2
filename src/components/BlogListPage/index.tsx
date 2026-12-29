@@ -14,6 +14,7 @@ import BlogPostItems from '@theme/BlogPostItems';
 import SearchMetadata from '@theme/SearchMetadata';
 import BlogListPageStructuredData from '@theme/BlogListPage/StructuredData';
 import {Button} from '@site/src/components/ui/button';
+import {IconLayoutGrid, IconList} from '@tabler/icons-react';
 import styles from './styles.module.css';
 
 type ViewMode = 'list' | 'grid';
@@ -108,26 +109,10 @@ function ListBlogPostItem(): ReactNode {
 
 function ViewModeIcon({mode}: {mode: ViewMode}): ReactNode {
   if (mode === 'list') {
-    return (
-      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-        <path
-          d="M7.5 5h9M7.5 10h9M7.5 15h9M3.5 5h.01M3.5 10h.01M3.5 15h.01"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
+    return <IconList size={16} stroke={1.5} aria-hidden="true" />;
   }
 
-  return (
-    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="11.5" y="3" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="3" y="11.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
+  return <IconLayoutGrid size={16} stroke={1.5} aria-hidden="true" />;
 }
 
 export default function BlogListPage(props: Props): ReactNode {
@@ -137,8 +122,20 @@ export default function BlogListPage(props: Props): ReactNode {
   } = useDocusaurusContext();
   const isKorean = currentLocale === 'ko';
   const labels = isKorean
-    ? {group: '보기 방식', list: '목록', grid: '카드'}
-    : {group: 'View style', list: 'List', grid: 'Grid'};
+    ? {
+        title: '블로그',
+        subtitle: '엔지니어링 경험, 프로젝트 회고, 자격과 학습 기록',
+        group: '보기 방식',
+        list: '목록',
+        grid: '카드',
+      }
+    : {
+        title: 'Blog',
+        subtitle: 'Engineering experiences, project write-ups, and retrospectives',
+        group: 'View style',
+        list: 'List',
+        grid: 'Grid',
+      };
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [visiblePostCount, setVisiblePostCount] = useState(postsPerLoad);
   const visibleItems = items.slice(0, visiblePostCount);
@@ -185,11 +182,15 @@ export default function BlogListPage(props: Props): ReactNode {
       <BlogListPageStructuredData {...props} />
       {/* The listing is the navigator; keep Posts only on article layouts. */}
       <BlogLayout>
-        <div className={styles.controls}>
+        <header className={styles.controls}>
+          <div className={styles.headingGroup}>
+            <h1 className={styles.pageTitle}>{labels.title}</h1>
+            <p className={styles.pageSubtitle}>{labels.subtitle}</p>
+          </div>
           <div className={styles.toggle} role="group" aria-label={labels.group}>
             <Button
               variant={viewMode === 'list' ? 'default' : 'ghost'}
-              shape="pill"
+              shape="default"
               className={styles.toggleButton}
               type="button"
               aria-pressed={viewMode === 'list'}
@@ -199,7 +200,7 @@ export default function BlogListPage(props: Props): ReactNode {
             </Button>
             <Button
               variant={viewMode === 'grid' ? 'default' : 'ghost'}
-              shape="pill"
+              shape="default"
               className={styles.toggleButton}
               type="button"
               aria-pressed={viewMode === 'grid'}
@@ -208,7 +209,7 @@ export default function BlogListPage(props: Props): ReactNode {
               <span>{labels.grid}</span>
             </Button>
           </div>
-        </div>
+        </header>
         {Array.from(postsByYear, ([year, yearItems]) => (
           <section
             className={styles.yearGroup}
@@ -229,7 +230,7 @@ export default function BlogListPage(props: Props): ReactNode {
         {hasMorePosts && (
           <div className={styles.loadMore}>
             <Button
-              shape="pill"
+              shape="default"
               size="lg"
               className={styles.loadMoreButton}
               type="button"

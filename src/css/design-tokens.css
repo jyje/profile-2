@@ -10,5 +10,11 @@
   --site-space-10: 2.5rem;
   --site-space-12: 3rem;
   --site-space-16: 4rem;
+  --site-radius-sm: 0.375rem;
+  --site-radius-md: 0.5rem;
+  --site-radius-lg: 0.75rem;
+  --site-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --site-duration-fast: 150ms;
+  --site-duration-base: 220ms;
   --site-shadow-soft: 0 3px 12px rgb(10 30 38 / 7%);
 }

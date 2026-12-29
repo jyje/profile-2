@@ -164,10 +164,10 @@ export default function WikiGraphPage({graphData}: PageProps): ReactElement {
           <div className={styles.graphColumn}>
             <div className={styles.toolbar}>
               <div className={styles.modeSwitch} role="group" aria-label={locale === 'ko' ? '그래프 범위' : 'Graph scope'}>
-                <Button type="button" shape="pill" size="sm" variant={mode === 'global' ? 'default' : 'ghost'} aria-pressed={mode === 'global'} onClick={() => setMode('global')}>{copy.all}</Button>
+                <Button type="button" shape="default" size="sm" variant={mode === 'global' ? 'default' : 'ghost'} aria-pressed={mode === 'global'} onClick={() => setMode('global')}>{copy.all}</Button>
                 <Button
                   type="button"
-                  shape="pill"
+                  shape="default"
                   size="sm"
                   variant={mode === 'local' ? 'default' : 'ghost'}
                   aria-pressed={mode === 'local'}

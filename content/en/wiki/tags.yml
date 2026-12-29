@@ -11,7 +11,7 @@ agentic-ai:
 ai:
   label: AI
   permalink: /ai
-  description: AI and related topics 🧑‍💻
+  description: AI systems and related engineering notes
 aiops:
   label: AIOps
   permalink: /aiops
@@ -39,21 +39,19 @@ author:
 awards:
   label: Awards
   permalink: /awards
-  description: Awards and achievements 🎉
+  description: Awards and professional recognitions
 aws:
   label: AWS
   permalink: /aws
-  description: >-
-    For an in-depth understanding, this is my detailed article related to Amazon Web Services (AWS), covering its
-    features, practical applications. I focus on AWS services including EKS, EC2, S3, and more.
+  description: Practical notes on Amazon Web Services including EKS, EC2, and S3
 careers:
   label: Careers
   permalink: /careers
-  description: My career journey and experiences 🧑‍💻
+  description: Career milestones and engineering experiences
 certifications:
   label: Certifications
   permalink: /certifications
-  description: Professional certifications and licenses I have earned
+  description: Professional certifications and licenses earned
 cncf:
   label: CNCF
   permalink: /cncf
@@ -66,14 +64,11 @@ cv:
 devops:
   label: DevOps
   permalink: /devops
-  description: >-
-    Posts related to DevOps. DevOps is a set of practices that combines software development (Dev) and IT operations
-    (Ops). It aims to shorten the systems development life cycle and provide continuous delivery with high software
-    quality.
+  description: Software delivery, CI/CD, and infrastructure operations practices
 digital-twins:
   label: Digital_Twins
   permalink: /digital-twins
-  description: Works on Digital Twins.
+  description: Digital twins platforms and spatial computing work
 finops:
   label: FinOps
   permalink: /finops
@@ -83,7 +78,7 @@ fpga:
 github:
   label: GitHub
   permalink: /github
-  description: Github related posts
+  description: GitHub workflows and collaboration automation notes
 gitops:
   label: GitOps
   permalink: /gitops
@@ -99,51 +94,48 @@ hybrid-cloud:
 hyundai-autoever:
   label: Hyundai_AutoEver
   permalink: /hyundai-autoever
-  description: Works at [Hyundai AutoEver](https://www.linkedin.com/company/hyundai-autoever).
+  description: AI and MLOps platform engineering at Hyundai AutoEver
 infra:
   label: Infra
   permalink: /infra
 kit:
   label: Kit
   permalink: /kit
-  description: Study in kit
+  description: Undergraduate study notes at KIT
 kubernetes:
   label: Kubernetes
   permalink: /kubernetes
-  description: Kubernetes related posts
+  description: Kubernetes cluster architecture, operations, and security notes
 linkedin:
   label: LinkedIn
   permalink: /linkedin
-  description: Articles and updates shared on LinkedIn 🔗
+  description: Articles and updates shared on LinkedIn
 linux-foundation:
   label: Linux_Foundation
   permalink: /linux-foundation
-  description: Linux Foundation related posts. The cover image is from the Linux Foundation.
+  description: Linux Foundation and CNCF certification notes
 llm:
   label: LLM
   permalink: /llm
-  description: Large Language Models and Generative AI 🤖
+  description: Large Language Models and Generative AI systems
 llmops:
   label: LLMOps
   permalink: /llmops
 math:
   label: Math
   permalink: /math
-  description: My math note
+  description: Mathematics study notes
 maxst:
   label: MAXST
   permalink: /maxst
-  description: Works at [MAXST](https://www.linkedin.com/company/maxst).
+  description: AR and digital twin platform engineering at MAXST
 mini-pc:
   label: Mini_PC
   permalink: /mini-pc
 mlops:
   label: MLOps
   permalink: /mlops
-  description: >-
-    MLOps is a practice for collaboration and communication between data scientists and operations professionals to help
-    manage production ML (Machine Learning) lifecycles. It focuses on automation and monitoring at all steps of ML
-    system construction, including integration, testing, releasing, deployment, and infrastructure management.
+  description: Production ML lifecycle automation, deployment, and infrastructure operations
 observability:
   label: Observability
   permalink: /observability
@@ -153,24 +145,21 @@ obsidian:
 on-premise:
   label: On_Premise
   permalink: /on-premise
-  description: >-
-    As growing public cloud services, on-premise is still a good alternative and backup plan for companies. This tag
-    covers the on-premise infrastructure, including Kubernetes, DevOps, and more. I focus on the on-premise
-    infrastructure, including bare-metal Kubernetes, Hybrid Architectures, and more.
+  description: Bare-metal Kubernetes and hybrid on-premise infrastructure notes
 org:
   label: Org
   permalink: /org
 paper:
   label: Paper
   permalink: /paper
-  description: Paper Works
+  description: Paper reviews and research notes
 portfolio:
   label: Portfolio
   permalink: /portfolio
 postech:
   label: POSTECH
   permalink: /postech
-  description: Study in POSTECH
+  description: Graduate study and research notes at POSTECH
 posts:
   label: Posts
   permalink: /posts
@@ -180,33 +169,30 @@ python:
 raspberry-pi:
   label: Raspberry_Pi
   permalink: /raspberry-pi
-  description: >-
-    Raspberry Pi is a arm based single board computer that is popular among hobbyists and educators. It is used in a
-    wide range of projects from home automation to robotics. I use pies for various projects and will be sharing my
-    experiences here.
+  description: Raspberry Pi homelab and edge cluster notes
 rating:
   label: Rating
   permalink: /rating
-  description: Research on Rating Systems
+  description: Research notes on rating systems
 recap:
   label: Recap
   permalink: /recap
-  description: Posts looking back on the period's achievements, experiences, and lessons learned.
+  description: Retrospectives on achievements, experiences, and lessons learned
 sdk:
   label: SDK
   permalink: /sdk
 security:
   label: Security
   permalink: /security
-  description: Security related posts
+  description: Cloud native and systems security notes
 slam:
   label: SLAM
   permalink: /slam
 tech-note:
   label: Tech_Note
   permalink: /tech-note
-  description: Technical notes
+  description: Reusable technical notes
 thesis:
   label: Thesis
   permalink: /thesis
-  description: Thesis for degree
+  description: Degree thesis and research work

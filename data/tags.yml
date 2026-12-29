@@ -17,8 +17,8 @@ tags:
   ai:
     label: AI
     description:
-      ko: AI and related topics 🧑‍💻
-      en: AI and related topics 🧑‍💻
+      ko: AI 시스템 및 관련 기술 노트
+      en: AI systems and related engineering notes
   aiops:
     label: AIOps
     description:
@@ -64,27 +64,23 @@ tags:
   awards:
     label: Awards
     description:
-      ko: Awards and achievements 🎉
-      en: Awards and achievements 🎉
+      ko: 수상 내역과 대외 성취 기록
+      en: Awards and professional recognitions
   aws:
     label: AWS
     description:
-      ko: >-
-        For an in-depth understanding, this is my detailed article related to Amazon Web Services (AWS), covering its
-        features, practical applications. I focus on AWS services including EKS, EC2, S3, and more.
-      en: >-
-        For an in-depth understanding, this is my detailed article related to Amazon Web Services (AWS), covering its
-        features, practical applications. I focus on AWS services including EKS, EC2, S3, and more.
+      ko: EKS, EC2, S3 등 Amazon Web Services 구축·운영 경험
+      en: Practical notes on Amazon Web Services including EKS, EC2, and S3
   careers:
     label: Careers
     description:
       ko: 경력의 전환점과 경험을 기록한 글
-      en: My career journey and experiences 🧑‍💻
+      en: Career milestones and engineering experiences
   certifications:
     label: Certifications
     description:
-      ko: Professional certifications and licenses I have earned
-      en: Professional certifications and licenses I have earned
+      ko: 취득한 기술 자격증과 학습 기록
+      en: Professional certifications and licenses earned
   cncf:
     label: CNCF
     description:
@@ -103,21 +99,15 @@ tags:
   devops:
     label: DevOps
     description:
-      ko: >-
-        Posts related to DevOps. DevOps is a set of practices that combines software development (Dev) and IT operations
-        (Ops). It aims to shorten the systems development life cycle and provide continuous delivery with high software
-        quality.
-      en: >-
-        Posts related to DevOps. DevOps is a set of practices that combines software development (Dev) and IT operations
-        (Ops). It aims to shorten the systems development life cycle and provide continuous delivery with high software
-        quality.
+      ko: CI/CD, 인프라 자동화, 지속적 배포 실무 기록
+      en: Software delivery, CI/CD, and infrastructure operations practices
   digital-twins:
     label: Digital_Twins
     aliases:
       - digital-twin
     description:
-      ko: Works on Digital Twins.
-      en: Works on Digital Twins.
+      ko: 디지털 트윈 플랫폼과 공간 컴퓨팅 작업
+      en: Digital twins platforms and spatial computing work
   finops:
     label: FinOps
     description:
@@ -131,8 +121,8 @@ tags:
   github:
     label: GitHub
     description:
-      ko: Github related posts
-      en: Github related posts
+      ko: GitHub 워크플로와 협업 자동화 기록
+      en: GitHub workflows and collaboration automation notes
   gitops:
     label: GitOps
     description:
@@ -156,8 +146,8 @@ tags:
   hyundai-autoever:
     label: Hyundai_AutoEver
     description:
-      ko: Works at [Hyundai AutoEver](https://www.linkedin.com/company/hyundai-autoever).
-      en: Works at [Hyundai AutoEver](https://www.linkedin.com/company/hyundai-autoever).
+      ko: 현대오토에버에서의 AI/MLOps 플랫폼 엔지니어링 기록
+      en: AI and MLOps platform engineering at Hyundai AutoEver
   infra:
     label: Infra
     description:
@@ -166,30 +156,30 @@ tags:
   kit:
     label: Kit
     description:
-      ko: Study in kit
-      en: Study in kit
+      ko: 금오공과대학교 학부 학습 기록
+      en: Undergraduate study notes at KIT
   kubernetes:
     label: Kubernetes
     aliases:
       - k8s
     description:
-      ko: Kubernetes related posts
-      en: Kubernetes related posts
+      ko: Kubernetes 클러스터 구축·운영·보안 노트
+      en: Kubernetes cluster architecture, operations, and security notes
   linkedin:
     label: LinkedIn
     description:
-      ko: Articles and updates shared on LinkedIn 🔗
-      en: Articles and updates shared on LinkedIn 🔗
+      ko: LinkedIn에 공유한 글과 업데이트
+      en: Articles and updates shared on LinkedIn
   linux-foundation:
     label: Linux_Foundation
     description:
-      ko: Linux Foundation related posts. The cover image is from the Linux Foundation.
-      en: Linux Foundation related posts. The cover image is from the Linux Foundation.
+      ko: Linux Foundation 및 CNCF 자격·생태계 기록
+      en: Linux Foundation and CNCF certification notes
   llm:
     label: LLM
     description:
-      ko: Large Language Models and Generative AI 🤖
-      en: Large Language Models and Generative AI 🤖
+      ko: 대규모 언어 모델(LLM)과 생성형 AI 시스템
+      en: Large Language Models and Generative AI systems
   llmops:
     label: LLMOps
     description:
@@ -198,13 +188,13 @@ tags:
   math:
     label: Math
     description:
-      ko: My math note
-      en: My math note
+      ko: 수학 개념 정리 노트
+      en: Mathematics study notes
   maxst:
     label: MAXST
     description:
-      ko: Works at [MAXST](https://www.linkedin.com/company/maxst).
-      en: Works at [MAXST](https://www.linkedin.com/company/maxst).
+      ko: MAXST에서의 AR·디지털 트윈 플랫폼 개발 기록
+      en: AR and digital twin platform engineering at MAXST
   mini-pc:
     label: Mini_PC
     description:
@@ -213,14 +203,8 @@ tags:
   mlops:
     label: MLOps
     description:
-      ko: >-
-        MLOps is a practice for collaboration and communication between data scientists and operations professionals to
-        help manage production ML (Machine Learning) lifecycles. It focuses on automation and monitoring at all steps of
-        ML system construction, including integration, testing, releasing, deployment, and infrastructure management.
-      en: >-
-        MLOps is a practice for collaboration and communication between data scientists and operations professionals to
-        help manage production ML (Machine Learning) lifecycles. It focuses on automation and monitoring at all steps of
-        ML system construction, including integration, testing, releasing, deployment, and infrastructure management.
+      ko: 머신러닝 모델 학습·배포·모니터링 파이프라인 운영
+      en: Production ML lifecycle automation, deployment, and infrastructure operations
   observability:
     label: Observability
     description:
@@ -236,14 +220,8 @@ tags:
     aliases:
       - onpremise
     description:
-      ko: >-
-        As growing public cloud services, on-premise is still a good alternative and backup plan for companies. This tag
-        covers the on-premise infrastructure, including Kubernetes, DevOps, and more. I focus on the on-premise
-        infrastructure, including bare-metal Kubernetes, Hybrid Architectures, and more.
-      en: >-
-        As growing public cloud services, on-premise is still a good alternative and backup plan for companies. This tag
-        covers the on-premise infrastructure, including Kubernetes, DevOps, and more. I focus on the on-premise
-        infrastructure, including bare-metal Kubernetes, Hybrid Architectures, and more.
+      ko: 베어메탈 Kubernetes와 하이브리드 온프레미스 인프라 구성
+      en: Bare-metal Kubernetes and hybrid on-premise infrastructure notes
   org:
     label: Org
     description:
@@ -252,8 +230,8 @@ tags:
   paper:
     label: Paper
     description:
-      ko: Paper Works
-      en: Paper Works
+      ko: 논문 리뷰와 연구 정리
+      en: Paper reviews and research notes
   portfolio:
     label: Portfolio
     description:
@@ -262,8 +240,8 @@ tags:
   postech:
     label: POSTECH
     description:
-      ko: Study in POSTECH
-      en: Study in POSTECH
+      ko: POSTECH 대학원 학습·연구 기록
+      en: Graduate study and research notes at POSTECH
   posts:
     label: Posts
     description:
@@ -277,24 +255,18 @@ tags:
   raspberry-pi:
     label: Raspberry_Pi
     description:
-      ko: >-
-        Raspberry Pi is a arm based single board computer that is popular among hobbyists and educators. It is used in a
-        wide range of projects from home automation to robotics. I use pies for various projects and will be sharing my
-        experiences here.
-      en: >-
-        Raspberry Pi is a arm based single board computer that is popular among hobbyists and educators. It is used in a
-        wide range of projects from home automation to robotics. I use pies for various projects and will be sharing my
-        experiences here.
+      ko: 라즈베리파이 기반 홈랩·엣지 클러스터 구축 기록
+      en: Raspberry Pi homelab and edge cluster notes
   rating:
     label: Rating
     description:
-      ko: Research on Rating Systems
-      en: Research on Rating Systems
+      ko: 평점·레이팅 시스템 연구 기록
+      en: Research notes on rating systems
   recap:
     label: Recap
     description:
-      ko: Posts looking back on the period's achievements, experiences, and lessons learned.
-      en: Posts looking back on the period's achievements, experiences, and lessons learned.
+      ko: 기간별 성취, 경험, 배움을 돌아보는 회고
+      en: Retrospectives on achievements, experiences, and lessons learned
   sdk:
     label: SDK
     description:
@@ -303,8 +275,8 @@ tags:
   security:
     label: Security
     description:
-      ko: Security related posts
-      en: Security related posts
+      ko: 클라우드 네이티브 및 시스템 보안 노트
+      en: Cloud native and systems security notes
   slam:
     label: SLAM
     description:
@@ -313,10 +285,10 @@ tags:
   tech-note:
     label: Tech_Note
     description:
-      ko: Technical notes
-      en: Technical notes
+      ko: 실무에서 다시 참고하는 기술 노트
+      en: Reusable technical notes
   thesis:
     label: Thesis
     description:
-      ko: Thesis for degree
-      en: Thesis for degree
+      ko: 학위 논문 및 연구 성과
+      en: Degree thesis and research work
