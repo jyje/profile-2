@@ -1,0 +1,9 @@
+{
+  "name": "@profile-2/html-minifier-compat",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "dependencies": {
+    "html-minifier": "5.7.0"
+  }
+}
