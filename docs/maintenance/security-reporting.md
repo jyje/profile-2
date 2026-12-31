@@ -4,6 +4,13 @@ Run `npm run audit:summary` after a clean installation. The reporter invokes
 lockfile-only npm audit and emits a versioned allowlisted JSON summary. CI
 uploads only `audit-summary.json`, never the scanner's raw stdout/stderr.
 
+The [Dependency audit workflow](../../.github/workflows/dependency-audit.yaml)
+scans the `main` lockfile daily at 00:23 UTC (09:23 KST), and can also be run
+manually. It skips dependency installation. An untracked root fails the run
+and retains the sanitized report for triage. If the reporter rejects the
+scanner input or the scan fails before producing a summary, the workflow
+fails with its generic diagnostic.
+
 The report contains public package names, resolved versions, scanner severities,
 canonical GitHub advisory URLs, root propagation and tracking issue links. It
 does not copy titles, paths, registry locations, suggested fix commands, logs,

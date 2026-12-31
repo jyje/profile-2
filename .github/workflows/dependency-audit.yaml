@@ -1,0 +1,52 @@
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-dependency-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit main lockfile
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Generate allowlisted dependency audit summary
+        id: audit
+        run: |
+          status=0
+          node scripts/audit-summary.mjs > audit-summary.json || status=$?
+          if [ -s audit-summary.json ]; then
+            echo "report=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$status" -ne 0 ] && [ -s audit-summary.json ]; then
+            echo "::error::Untracked dependency advisories. See the sanitized audit artifact."
+          fi
+          exit "$status"
+
+      - name: Upload sanitized dependency summary
+        if: ${{ !cancelled() && steps.audit.outputs.report == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-audit-summary
+          path: audit-summary.json
+          if-no-files-found: error
+          retention-days: 7
