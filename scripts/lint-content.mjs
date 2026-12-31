@@ -32,6 +32,14 @@ export function loadLayouts(root) {
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TAG_LABEL = /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$/;
 
+// Titles and descriptions are rendered as plain text in cards, search and meta tags, so markup shows up literally.
+const PLAIN_TEXT_KEYS = ['title', 'description'];
+const MARKUP = [
+  ['HTML tag', /<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/i],
+  ['Markdown link', /!?\[[^\]]*\]\([^)]*\)/],
+  ['HTML entity', /&(?:amp|lt|gt|quot|apos|nbsp|mdash|ndash|hellip|copy|#\d+|#x[0-9a-f]+);/i],
+];
+
 // Tags are one identity in every language: an English kebab-case slug, shown as one English label like
 // `Raspberry_Pi`. These rules only report. There is deliberately no autofix: renaming a tag changes URLs.
 export function loadTagRegistry(root) {
@@ -131,6 +139,12 @@ export function lintDocument(root, file, source, registry, {assets = true, tags}
   if (document.frontMatterError) add('error', 'front-matter-invalid', 1, document.frontMatterError);
 
   // Baseline: every rendered document.
+  const frontLines = source.split('\n').slice(0, document.offset);
+  for (const key of PLAIN_TEXT_KEYS) {
+    const value = document.frontMatter?.[key];
+    const found = typeof value === 'string' && MARKUP.find(([, pattern]) => pattern.test(value));
+    if (found) add('error', 'front-matter-plain-text', Math.max(1, frontLines.findIndex(line => line.startsWith(`${key}:`)) + 1), `"${key}" must be plain text, but has an ${found[0]}. Put links and formatting in the body`);
+  }
   document.headings.forEach((heading, index) => {
     const previous = document.headings[index - 1];
     if (previous && heading.level > previous.level + 1) add('warn', 'heading-level-skip', heading.line, `H${previous.level} is followed by H${heading.level}: ${heading.text}`);
