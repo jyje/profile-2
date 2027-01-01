@@ -34,6 +34,12 @@ test('a conforming document passes', () => {
   assert.deepEqual(run(GOOD), []);
 });
 
+test('title and description must be plain text', () => {
+  const found = value => run(doc(`${VISUAL}## Definition\n\nx\n\n## Usage\n\nx\n\n## References\n\nx\n`, `${STAMP}\ndescription: ${JSON.stringify(value)}`)).filter(item => item.rule === 'front-matter-plain-text');
+  for (const value of ['Photo by <a href="https://example.com">A</a>', 'Since<br/>today', 'See [docs](https://example.com)', 'A &amp; B']) assert.equal(found(value).length, 1, value);
+  for (const value of ['latency < 5 ms and > 1 ms', 'AT&T; R&D', 'input <-> output', 'array[0] (zero)']) assert.deepEqual(found(value), [], value);
+});
+
 test('H2 names, order, duplicates and required sections are enforced', () => {
   assert.ok(rules(run(doc(`${VISUAL}## Definition\n\nx\n\n## Overview\n\nx\n\n## References\n\nx\n`))).includes('template-heading-unknown'));
   assert.ok(rules(run(doc(`${VISUAL}## References\n\nx\n\n## Definition\n\nx\n`))).includes('template-heading-order'));

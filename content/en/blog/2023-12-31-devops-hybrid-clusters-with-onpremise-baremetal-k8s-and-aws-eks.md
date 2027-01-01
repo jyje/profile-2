@@ -1,7 +1,7 @@
 ---
 title: "☁️ DevOps: On-Premise x AWS EKS Hybrid Cluster Case Study"
 slug: devops-hybrid-clusters-with-onpremise-baremetal-k8s-and-aws-eks
-description: For high availability and cost optimization, a case study of a hybrid cluster that combines on-premise and public cloud. Photo by <a href="https://unsplash.com/@mike_kiev?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Photobank Kiev</a> on <a href="https://unsplash.com/photos/3-men-standing-on-rocky-shore-during-daytime-Opzk_hvwO9Q?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+description: For high availability and cost optimization, a case study of a hybrid cluster that combines on-premise and public cloud.
 authors:
   - jyje
 tags:
@@ -14,6 +14,8 @@ image: ./assets/286a79d6-5433-4315-9309-61f6a6235f4c.jpg
 profile_template: {kind: blog, version: 1}
 profile_format: 1
 ---
+
+> Photo by <a href="https://unsplash.com/@mike_kiev?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Photobank Kiev</a> on <a href="https://unsplash.com/photos/3-men-standing-on-rocky-shore-during-daytime-Opzk_hvwO9Q?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
 
 ## 1. Overview
 
